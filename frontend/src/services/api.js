@@ -8,9 +8,12 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// Usado pelo <select> de autores no LivroForm
 export const autorService = {
   listar: () => api.get('/autores'),
+  buscar: (id) => api.get(`/autores/${id}`),
+  criar: (autor) => api.post('/autores', autor),
+  atualizar: (id, autor) => api.put(`/autores/${id}`, autor),
+  deletar: (id) => api.delete(`/autores/${id}`),
 };
 
 export const livroService = {
