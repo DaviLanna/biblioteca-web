@@ -92,6 +92,19 @@
                 </configuration>
             </plugin>
 
+            <!--
+                Testes rodam em UTC: no fuso America/Sao_Paulo, datas antigas (antes de 1914, ex.: 1839-06-21)
+                têm um deslocamento histórico de -03:06:28 e a conversão java.sql.Date "perdia" um dia.
+                @{argLine} mantém o agente do JaCoCo.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>@{argLine} -Duser.timezone=UTC</argLine>
+                </configuration>
+            </plugin>
+
             <!-- Cobertura de testes (relatório em target/site/jacoco) -->
             <plugin>
                 <groupId>org.jacoco</groupId>
